@@ -1,0 +1,190 @@
+:root {
+  color-scheme: dark;
+  --page: #0b0e11;
+  --chart: #000;
+  --text: #dce2e8;
+  --quiet: #9aa7b4;
+  --strong: #fff;
+  --link: #6db3ff;
+  --note: #ffc040;
+  --alert: #ffb4a8;
+  --accent: #409cff;
+  --button: #11161b;
+  --border: #33414e;
+  --pressed: #17395e;
+  --band: #ffffff1c;
+  --band-edge: #ffffff80;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--page);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #eef1f4;
+  --chart: #fff;
+  --text: #1c2630;
+  --quiet: #51606e;
+  --strong: #000;
+  --link: #0b5cad;
+  --note: #a35200;
+  --alert: #b3261e;
+  --accent: #1a6fd0;
+  --button: #fff;
+  --border: #b9c4cf;
+  --pressed: #cfe3fa;
+}
+/* On a white chart. */
+:root[data-theme="light"], .band[data-mono="true"] {
+  --band: #1a6fd022;
+  --band-edge: #1c263090;
+}
+
+/* A swipe in a chart does not go back to the page before. */
+html { overscroll-behavior-x: none; }
+body { margin: 0; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 100dvh;
+  min-height: 560px;
+  padding: 10px 14px;
+}
+main[data-dragging="true"] { box-shadow: inset 0 0 0 3px var(--accent); }
+
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 28px; }
+h1 { margin: 0; font-size: 21px; }
+header p { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }
+header strong { color: var(--note); font-weight: 600; }
+a { color: var(--link); }
+footer, .notes { margin: 0; color: var(--quiet); font-size: 13px; }
+.notice { margin: auto; padding: 20px; color: var(--quiet); text-align: center; }
+[role="alert"] { margin: 0; color: var(--alert); }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; }
+.controls > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.controls label { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.controls input[type="range"] { width: 110px; margin: 0; accent-color: var(--accent); }
+.controls input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.controls progress { width: 140px; accent-color: var(--accent); }
+.value { min-width: 5.5em; color: var(--strong); font-weight: 600; text-align: right; }
+button, .controls .button {
+  position: relative;
+  margin: 0;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--button);
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button[aria-pressed="true"] { border-color: var(--accent); background: var(--pressed); }
+.button:focus-within { outline: 2px solid var(--accent); }
+button:disabled, input:disabled { opacity: 0.45; cursor: default; }
+.palette { display: flex; align-items: center; gap: 6px; }
+.palette span { width: 26px; height: 10px; border-radius: 2px; }
+
+.viewer {
+  display: grid;
+  flex: 1;
+  grid-template: "solid axial coronal" minmax(0, 1fr) "solid sagittal values" minmax(0, 1fr) "profile profile profile" minmax(140px, 0.55fr) / minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+  min-height: 0;
+}
+.solid, .slice, .values, .profile { position: relative; min-width: 0; min-height: 0; overflow: hidden; margin: 0; background: var(--chart); }
+.solid { grid-area: solid; touch-action: none; }
+.solid .notice { display: grid; height: 100%; margin: 0; place-content: center; }
+.slice { touch-action: none; }
+.slice[data-mono="true"] { --chart: #fff; --quiet: #51606e; }
+.slice:nth-of-type(1) { grid-area: axial; }
+.slice:nth-of-type(2) { grid-area: coronal; }
+.slice:nth-of-type(3) { grid-area: sagittal; }
+.values { display: grid; grid-area: values; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+.window { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 4px 8px 0; }
+.window label { display: flex; flex: 1; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.window output { min-width: 2.6em; text-align: right; }
+.window input { flex: 1; min-width: 50px; margin: 0; accent-color: var(--accent); }
+.profile { display: grid; grid-area: profile; grid-template-columns: 124px minmax(0, 1fr); touch-action: pan-y; }
+.profile > div { min-height: 0; }
+.profile [role="group"] { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 0 0 8px; }
+.chart { height: 100%; }
+.chart .pe-control canvas:focus { outline: none; }
+/* The dialogs of the charts have dark text, so they need the light colors of the browser. */
+dialog { color-scheme: light; }
+
+.slice figcaption, .slice > span { position: absolute; pointer-events: none; text-shadow: 0 0 3px var(--chart), 0 0 3px var(--chart), 0 0 3px var(--chart); }
+.slice figcaption { top: 4px; left: 8px; font-weight: 600; }
+.slice output { color: var(--quiet); font-weight: 400; }
+.slice > span { top: 50%; color: var(--quiet); }
+.slice .left { left: 8px; }
+.slice .right { right: 8px; }
+.over { position: absolute; z-index: 1; top: 6px; right: 8px; }
+
+.histogram { position: relative; grid-row: 2; min-height: 0; }
+.band { position: absolute; box-sizing: border-box; border: 1px solid var(--band-edge); background: var(--band); cursor: grab; touch-action: none; }
+.band .colors { position: absolute; right: 0; bottom: 0; left: 0; height: 7px; }
+.band .end { position: absolute; top: 0; bottom: 0; width: 12px; cursor: ew-resize; touch-action: none; }
+.band .end:nth-of-type(2) { left: -6px; }
+.band .end:nth-of-type(3) { right: -6px; }
+
+article { box-sizing: border-box; max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; font-size: 15px; }
+article h2 { margin: 28px 0 6px; font-size: 19px; }
+article p, article ul { margin: 0 0 10px; }
+article ul { padding-left: 22px; }
+
+@media screen and (max-width: 1000px) {
+  main { height: auto; min-height: 0; padding: 8px; }
+  .viewer { grid-template: "solid solid" 380px "axial coronal" 260px "sagittal values" 260px "profile profile" 200px / minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Tablets and phones: everything on one screen, so a finger never has to scroll across a chart. */
+@media screen and (max-width: 1000px) and (min-height: 800px) {
+  main { height: 100dvh; }
+  .viewer { grid-template: "solid solid solid" minmax(0, 1fr) "axial coronal sagittal" 30vw "profile profile values" 220px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media screen and (max-width: 600px), screen and (max-height: 500px) {
+  html, body { overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+  main { height: 100dvh; gap: 4px; padding: 5px 6px; font-size: 12px; }
+  h1 { font-size: 15px; }
+  header { gap: 0 10px; }
+  header p { gap: 0 10px; }
+  footer, .notes { font-size: 10px; line-height: 1.3; }
+  .controls { gap: 4px 10px; }
+  .controls > div { gap: 4px; }
+  /* The slices themselves move the position, and the band has level and width. A phone has no folders to choose. */
+  .positions, .window, .folder, article { display: none !important; }
+  button, .controls .button { padding: 1px 7px; }
+  .palette span { width: 14px; }
+  .viewer { gap: 3px; }
+  .slice figcaption { top: 1px; left: 4px; font-size: 11px; }
+  .slice .left { left: 3px; }
+  .slice .right { right: 3px; }
+  .profile { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .profile [role="group"] { flex-direction: row; justify-content: start; gap: 3px; padding: 2px 0 0 4px; }
+  .profile button { padding: 0 5px; font-size: 10px; }
+}
+/* Upright: the head, the slices in a row, the curves, the controls. */
+@media screen and (max-width: 600px) and (min-height: 500.1px) {
+  .controls { order: 1; }
+  footer { order: 2; }
+  .viewer { grid-template: "solid solid solid" minmax(0, 1fr) "axial coronal sagittal" min(36vw, 22dvh) "profile profile values" clamp(110px, 19dvh, 160px) / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+/* On its side: the controls, the head with the profile, and a square with the slices and the histogram. */
+@media screen and (max-height: 500px) {
+  main { display: grid; grid-template-columns: 162px minmax(0, 1fr); grid-auto-rows: min-content; align-content: start; }
+  main > :not(.viewer) { grid-column: 1; }
+  h1 { font-size: 14px; line-height: 1.2; }
+  .viewer { --square: min(49dvh, 23vw); grid-area: 1 / 2 / span 6; height: calc(100dvh - 10px); grid-template: "solid axial coronal" 50% "solid sagittal values" calc(50% - 137px) "profile sagittal values" 134px / minmax(0, 1fr) var(--square) var(--square); }
+}
+
+/* On paper: the whole window on one page, see usePrint. */
+@page { size: landscape; margin: 8mm; }
+@media print {
+  :root { background: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  article { display: none; }
+  main { background: var(--page); width: var(--print-width); height: var(--print-height); min-height: 0; zoom: var(--print-zoom); overflow: hidden; }
+}

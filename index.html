@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React CT and MRI Viewer with Charts, DICOM and NIfTI - ProEssentials</title>
+<meta name="description" content="React CT and MRI viewer with scientific charts: opens DICOM and NIfTI files, linked axial, coronal and sagittal slices, 3D surface, profile and histogram on WebGPU.">
+<link rel="icon" href="./favicon.ico">
+</head>
+<body>
+<div id="root"></div>
+<article id="how">
+  <h2>A React viewer for CT and MRI scans, made of charts</h2>
+  <p>
+    Six charts show the same scan: the head in 3D, the axial, coronal and sagittal slice, the values along a line, and how often each value occurs. They share one position.
+    Click or drag in a slice, and the other two, the cut through the 3D head and the curve follow at once. This is also called multiplanar reconstruction, MPR.
+  </p>
+  <p>
+    The head comes as CT, as MRI and as color photos of the real tissue, all three in the same place. It is the Visible Human 2.0 head, courtesy of the U.S. National Library of Medicine.
+  </p>
+  <h2>Open your own DICOM or NIfTI scan</h2>
+  <p>
+    Choose the files or the folder of a CT or MRI series, or drop them on the page. NIfTI files can be packed, as .nii.gz. The slices are sorted by their place in the body, turned to the patient,
+    and shown with left and right marked. DICOM files have to be uncompressed.
+  </p>
+  <p>
+    Nothing is sent. The files are read in a web worker in this browser, and the fields with the name and the data of a patient are skipped.
+    In our test 463 CT slices were open after about 1.5 seconds, and the 3D surface a second later.
+  </p>
+  <h2>Medical and radiology charts with real values</h2>
+  <ul>
+    <li>The histogram has a band for level and width. Drag it, and the slices and the cut in 3D change their colors at once.</li>
+    <li>The profile shows Hounsfield units from right to left, from front to back or from bottom to top. Bone stands out as two high peaks.</li>
+    <li>For your own scan a slider moves the 3D surface from the skin to the bone.</li>
+    <li>A right click exports a chart as PNG or JPG, prints it, gives it a title, or makes it monochrome.</li>
+    <li>With the light theme the whole window prints on one page.</li>
+  </ul>
+  <h2>How React is used</h2>
+  <p>
+    Each chart is a component made with <code>proessentials-react</code>. The position is a React context, so sliders, slices and curves all read and move the same value.
+    Every chart draws only what has changed: with all six charts a slice moves 50 times per second on a GeForce RTX 3090.
+  </p>
+  <h2>Not only heads</h2>
+  <p>
+    The same components show industrial CT, core samples, or any other block of evenly spaced values in a scientific React app. The viewer is a sample for developers, not a medical product, and not for diagnostic use.
+  </p>
+  <p>
+    <a href="https://gigasoft.com/react-chart-library">React chart library</a>,
+    <a href="https://www.npmjs.com/package/proessentials-react">npm install proessentials-react</a>,
+    <a href="https://gigasoft.com/react-3d-surface-chart-live-demo/">a React 3D surface chart with 1.8 million points</a>,
+    <a href="https://gigasoft.com/license">free for commercial use under USD 250,000 annual revenue</a>
+  </p>
+</article>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
